@@ -1,0 +1,9 @@
+node_modules/
+fithive.db
+fithive.db-journal
+.DS_Store
+*.log
+.env
+nbproject/private/
+dist/
+.gh-pages/

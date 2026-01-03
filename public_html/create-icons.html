@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .instructions {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        canvas {
+            border: 2px solid #333;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>FitHive Gym - Icon Generator Helper</h1>
+    
+    <div class="instructions">
+        <h2>Quick Icon Creation Guide</h2>
+        <p>You need to create two icon files:</p>
+        <ul>
+            <li><strong>icon-192.png</strong> - 192x192 pixels</li>
+            <li><strong>icon-512.png</strong> - 512x512 pixels</li>
+        </ul>
+        
+        <h3>Option 1: Use Online Tools</h3>
+        <p>Visit these sites to generate icons:</p>
+        <ul>
+            <li><a href="https://realfavicongenerator.net/" target="_blank">RealFaviconGenerator</a></li>
+            <li><a href="https://www.pwabuilder.com/imageGenerator" target="_blank">PWA Builder Image Generator</a></li>
+            <li><a href="https://www.favicon-generator.org/" target="_blank">Favicon Generator</a></li>
+        </ul>
+        
+        <h3>Option 2: Create Manually</h3>
+        <p>Use any image editor (Photoshop, GIMP, Canva, etc.):</p>
+        <ol>
+            <li>Create a square image (192x192 or 512x512)</li>
+            <li>Use gradient background: #667eea to #764ba2</li>
+            <li>Add "FH" or "FitHive" text in white, centered</li>
+            <li>Or use a dumbbell/fitness icon</li>
+            <li>Export as PNG</li>
+            <li>Save as icon-192.png and icon-512.png</li>
+            <li>Place both files in the public_html folder</li>
+        </ol>
+        
+        <h3>Option 3: Use This Simple Generator</h3>
+        <p>Click the button below to generate a simple icon (you can customize the code):</p>
+        <button onclick="generateIcon(192)">Generate 192x192 Icon</button>
+        <button onclick="generateIcon(512)">Generate 512x512 Icon</button>
+        <div id="canvas-container"></div>
+    </div>
+    
+    <script>
+        function generateIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.3}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('FH', size / 2, size / 2);
+            
+            // Add to page
+            const container = document.getElementById('canvas-container');
+            container.innerHTML = '';
+            container.appendChild(canvas);
+            
+            // Create download link
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon-${size}.png`;
+                a.textContent = `Download icon-${size}.png`;
+                a.style.display = 'block';
+                a.style.marginTop = '10px';
+                container.appendChild(a);
+            });
+        }
+    </script>
+</body>
+</html>
+
